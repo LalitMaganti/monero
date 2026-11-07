@@ -254,7 +254,7 @@ jobs:
       - name: run tests except core_tests
         env:
           DNS_PUBLIC: tcp
-        run: ctest --test-dir build --output-on-failure -E core_tests
+        run: ctest --test-dir build --output-on-failure --parallel ${{env.MAKE_JOB_COUNT}} -E core_tests
       - name: use reduced slow-hash iterations for core_tests
         if: github.event_name == 'pull_request'
         env:
