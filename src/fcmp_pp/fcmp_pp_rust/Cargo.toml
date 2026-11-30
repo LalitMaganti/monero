@@ -38,3 +38,9 @@ codegen-units = 1
 
 [profile.dev.package]
 helioselene = { opt-level = 3 }
+
+# Cargo builds build scripts and proc macros at opt-level 0 in release mode.
+# monero-fcmp-plus-plus derives the FCMP++ generators in its build script,
+# which takes about 100 s unoptimized and a few seconds at opt-level 3.
+[profile.release.build-override]
+opt-level = 3
